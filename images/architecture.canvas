@@ -1,0 +1,302 @@
+{
+  "edges": [
+    {
+      "color": "5",
+      "fromEnd": "arrow",
+      "fromNode": "af98f60ab43be181",
+      "fromSide": "left",
+      "id": "1f0061718f36791d",
+      "label": "ROS 2 DDS",
+      "toNode": "cd08ac39ae8e418b",
+      "toSide": "right"
+    },
+    {
+      "color": "6",
+      "fromEnd": "arrow",
+      "fromNode": "cd08ac39ae8e418b",
+      "fromSide": "bottom",
+      "id": "001c07c552a3b90f",
+      "label": "possibility to use \n- ROS 2\n- websocket\n- gRPC/protobuf\n- TCP/IP",
+      "toNode": "54a70b8393fabd98",
+      "toSide": "top"
+    },
+    {
+      "color": "6",
+      "fromEnd": "arrow",
+      "fromNode": "8400912fa005f191",
+      "fromSide": "bottom",
+      "id": "2a2a118c6d798e10",
+      "label": "possibility to use \n- websocket\n- gRPC/protobuf\n- TCP/IP",
+      "toNode": "cfeff73333d32b48",
+      "toSide": "top"
+    },
+    {
+      "color": "2",
+      "fromEnd": "arrow",
+      "fromNode": "81a256b10a8f37b8",
+      "fromSide": "bottom",
+      "id": "409fe475a1be6fe5",
+      "toNode": "1bd1d183a45fb0f4",
+      "toSide": "top"
+    },
+    {
+      "color": "3",
+      "fromNode": "ddd3a2096f27604a",
+      "fromSide": "bottom",
+      "id": "fa769dee22454e9c",
+      "label": "ROS 2 msg",
+      "styleAttributes": {
+      },
+      "toNode": "5ff1c3d0f946a51d",
+      "toSide": "top"
+    },
+    {
+      "color": "6",
+      "fromEnd": "arrow",
+      "fromNode": "cdeedba659f7a3cb",
+      "fromSide": "top",
+      "id": "37c627442ead58cf",
+      "styleAttributes": {
+      },
+      "toNode": "5ff1c3d0f946a51d",
+      "toSide": "bottom"
+    },
+    {
+      "color": "6",
+      "fromEnd": "arrow",
+      "fromNode": "b552f1ed850a57eb",
+      "fromSide": "top",
+      "id": "43aa70e3f96bdc7f",
+      "styleAttributes": {
+      },
+      "toNode": "5ff1c3d0f946a51d",
+      "toSide": "bottom"
+    },
+    {
+      "color": "6",
+      "fromEnd": "arrow",
+      "fromNode": "05e40da7ed5db2f1",
+      "fromSide": "top",
+      "id": "e51c18a5f0c2b2c5",
+      "styleAttributes": {
+      },
+      "toNode": "5ff1c3d0f946a51d",
+      "toSide": "bottom"
+    },
+    {
+      "color": "2",
+      "fromEnd": "arrow",
+      "fromNode": "81a256b10a8f37b8",
+      "fromSide": "left",
+      "id": "b79d8b873ca7e269",
+      "styleAttributes": {
+      },
+      "toNode": "8400912fa005f191",
+      "toSide": "right"
+    },
+    {
+      "color": "4",
+      "fromEnd": "arrow",
+      "fromNode": "49240ea97f12dd3e",
+      "fromSide": "right",
+      "id": "b42055f14c4e3f6a",
+      "label": "websocket",
+      "styleAttributes": {
+      },
+      "toNode": "8400912fa005f191",
+      "toSide": "left"
+    },
+    {
+      "color": "2",
+      "fromEnd": "arrow",
+      "fromNode": "81a256b10a8f37b8",
+      "fromSide": "right",
+      "id": "147673b02ff4f307",
+      "styleAttributes": {
+      },
+      "toNode": "cd08ac39ae8e418b",
+      "toSide": "left"
+    }
+  ],
+  "nodes": [
+    {
+      "color": "2",
+      "height": 200,
+      "id": "5ff1c3d0f946a51d",
+      "label": "Core",
+      "styleAttributes": {
+      },
+      "type": "group",
+      "width": 640,
+      "x": -760,
+      "y": -700
+    },
+    {
+      "color": "6",
+      "height": 100,
+      "id": "fd3ebae0239f8051",
+      "label": "                                                                         Interface with external application                                                               ",
+      "styleAttributes": {
+      },
+      "type": "group",
+      "width": 1240,
+      "x": -1060,
+      "y": -360
+    },
+    {
+      "color": "2",
+      "height": 60,
+      "id": "81a256b10a8f37b8",
+      "styleAttributes": {
+      },
+      "text": "Gazebo\nAsset manager",
+      "type": "text",
+      "width": 193,
+      "x": -548,
+      "y": -680
+    },
+    {
+      "color": "2",
+      "height": 60,
+      "id": "8400912fa005f191",
+      "styleAttributes": {
+      },
+      "text": "Physics \ninterface",
+      "type": "text",
+      "width": 140,
+      "x": -732,
+      "y": -680
+    },
+    {
+      "color": "4",
+      "height": 108,
+      "id": "49240ea97f12dd3e",
+      "styleAttributes": {
+      },
+      "text": "Xdyn (LOTUSIM default)",
+      "type": "text",
+      "width": 150,
+      "x": -1065,
+      "y": -704
+    },
+    {
+      "color": "2",
+      "height": 60,
+      "id": "cd08ac39ae8e418b",
+      "styleAttributes": {
+      },
+      "text": "Rendering\ninterface",
+      "type": "text",
+      "width": 160,
+      "x": -300,
+      "y": -680
+    },
+    {
+      "color": "2",
+      "height": 50,
+      "id": "1bd1d183a45fb0f4",
+      "styleAttributes": {
+      },
+      "text": "Sensors Module",
+      "type": "text",
+      "width": 195,
+      "x": -549,
+      "y": -580
+    },
+    {
+      "height": 50,
+      "id": "4b37fe5f5eac71f2",
+      "styleAttributes": {
+      },
+      "text": "ROS 2 msg",
+      "type": "text",
+      "width": 164,
+      "x": -529,
+      "y": -480
+    },
+    {
+      "color": "3",
+      "height": 50,
+      "id": "ddd3a2096f27604a",
+      "styleAttributes": {
+      },
+      "text": "LOTUSIM UI",
+      "type": "text",
+      "width": 170,
+      "x": -525,
+      "y": -840
+    },
+    {
+      "color": "5",
+      "height": 95,
+      "id": "af98f60ab43be181",
+      "styleAttributes": {
+      },
+      "text": "Unity (LOTUSIM default)",
+      "type": "text",
+      "width": 160,
+      "x": 20,
+      "y": -697
+    },
+    {
+      "color": "6",
+      "height": 50,
+      "id": "cfeff73333d32b48",
+      "styleAttributes": {
+      },
+      "text": "External Physics server",
+      "type": "text",
+      "width": 260,
+      "x": -1025,
+      "y": -332
+    },
+    {
+      "color": "6",
+      "height": 50,
+      "id": "05e40da7ed5db2f1",
+      "styleAttributes": {
+      },
+      "text": "Fleet manager",
+      "type": "text",
+      "width": 195,
+      "x": -740,
+      "y": -332
+    },
+    {
+      "color": "6",
+      "height": 50,
+      "id": "b552f1ed850a57eb",
+      "styleAttributes": {
+      },
+      "text": "DRL algorithms",
+      "type": "text",
+      "width": 191,
+      "x": -536,
+      "y": -332
+    },
+    {
+      "color": "6",
+      "height": 50,
+      "id": "cdeedba659f7a3cb",
+      "styleAttributes": {
+      },
+      "text": "User sensors models",
+      "type": "text",
+      "width": 240,
+      "x": -335,
+      "y": -332
+    },
+    {
+      "color": "6",
+      "height": 50,
+      "id": "54a70b8393fabd98",
+      "styleAttributes": {
+      },
+      "text": "External Renderer",
+      "type": "text",
+      "width": 210,
+      "x": -65,
+      "y": -332
+    }
+  ]
+}

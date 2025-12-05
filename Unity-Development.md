@@ -1,0 +1,123 @@
+
+## Packages / Assets available
+- `CityPeople`: Unity asset available [here](https://assetstore.unity.com/packages/3d/characters/city-people-free-samples-260446) to have civilians models.
+- `HandPoses`: recorded hand poses to move in the `defenseScenario` scene with hands gestures instead of using the keyboard for a more natural interaction.
+- `IslandTools`: unity tools to build the environment.
+- `LowPolySolider_demo`: Unity asset available [here](https://assetstore.unity.com/packages/3d/characters/low-poly-soldiers-demo-73611) to have soldiers models. 
+- `Photon`: Photon Unity Networking ([PUN](https://doc.photonengine.com/pun/current/getting-started/pun-intro)) is a Unity package for multiplayer games. Flexible matchmaking gets your players into rooms where objects can be synced over the network.
+
+---
+
+## Scenes
+
+### Unity Scenes Folder Overview
+
+The Unity project includes three main scene folders, each designed to support specific simulation and interaction features within the LOTUSim environment.
+
+
+### Defense
+This folder contains the **Defense Operational Scenario**, where the objective is to **rescue hostages stranded on an island**.  
+Using Unity, you can spawn different types of autonomous agents — **surface vehicles, underwater vehicles, aerial drones, or mines** — to build and test **collaborative mission scenarios**.  
+These simulations are designed to train operators and evaluate multi-domain coordination strategies.
+> **Notes:** If you want to use the Leap Motion in this scene to navigate through the scene using had gestures, simply activate in this scene the GameObject `LeapMouvementController`
+
+
+### LeapMotion
+The **LeapMotion** folder includes scenes and assets used to **record and interpret hand poses** for controlling camera movement.  
+This provides a **more natural and immersive interaction**, replacing traditional keyboard controls.  
+To use it, simply **launch the scene** and **follow the on-screen instructions** to calibrate and test hand-based input.
+
+
+
+### MultiUser
+The **MultiUser** folder contains all scenes related to **multi-user functionality**.  
+It includes a **launcher scene** that allows users to **spawn a customizable Kyle robot** (editable via the *Kyle* scene) and enter a **shared two-player environment**.  
+This setup enables synchronized interactions and collaborative experiments, and it is **already integrated into certain scenes**, such as the **Defense** scenario.
+
+---
+
+## Scripts
+
+The project is organized into several script folders, each handling a specific aspect of the simulation and interaction system.
+The `Camera` folder contains scripts for managing and switching between different camera views across scenes.
+The folder `EditorEnvironment` manages real-time simulation parameters, including the display of the Real-Time Factor, computation of the FPS, and interactive controls like the wind slider. It also includes scripts that control environmental elements such as the sun and clouds.
+The `LeapMotion` folder handles hand-tracking interactions.
+The `MultiUser` folder enables multi-user connectivity and synchronization.
+Finally, the `XR-Controller` folder provides VR support, managing user input and interactions in immersive environments.
+
+
+### Camera:
+- `CameraDynamicTargetsNavigator.cs` : Dynamically navigates the camera between scene objects by smoothly moving, rotating, and zooming. Supports arrow key navigation (← →) to cycle through targets.
+- `CameraKnownTargetsNavigator.cs` :  Handles smooth navigation between a predefined list of known scene targets.
+    - Moves the camera smoothly toward each target using configurable offsets.
+    - Performs smooth rotation to face each target.
+    - Smoothly adjusts the camera's field of view (zoom) per target.
+    - Navigation between targets is controlled using the Left and Right arrow keys.
+- `CameraManager.cs` :  Manages switching between multiple sets of Cinemachine virtual cameras in a scene.
+    - Each set (Front, Right, Left) represents a different viewpoint of the same scene target.
+     - Uses arrow key input to cycle through targets.
+- `CameraModeSwitcher.cs` : Switches between automatic target-following camera mode and free-fly spectator mode.
+     - Arrow keys (↑ ↓ ← →) enable Auto mode (entity navigation).
+     - Q, W, E, A, S, D keys enable Free-Fly mode (manual movement).
+- `CameraSensor.cs`:  Publishes RGB camera frames from Unity to ROS via the ROS–TCP Connector. Designed for integration with Unity Robotics Hub and Lotusim's simulation framework.
+- `DynamicObjectNameDisplay.cs` : Dynamically displays the names of objects above them in the scene. Allows the user to toggle the visibility of these labels using a designated key.
+- `FPSLimiter.cs` : Controls the application's target frame rate to ensure consistent performance.
+- `FreeFlyCamera.cs` : Controls the camera for a free fly spectator. Camera movement by 'W','A','S','D','Q','E' and speed of the quick camera movement when holding the 'Left Shift' key.
+
+### MultiUser:
+- `CameraWork.cs` : Used to deal with the Camera work to follow the player : Used to deal with the Camera work to follow the player  
+- `GameManager.cs` : Used to handle the game management so, instanciating players and cameras depending which user is being used  
+- `Launcher.cs` : Used to connect, and join/create room automatically on player or spectator mode  
+- `PlayerAnimatorManager.cs` : Used to deal with the networked player Animator Component controls.  
+- `PlayerManager.cs` : Used to deal with the networked player instance  
+- `PlayerNameInputField.cs` : Let the player input his name to be saved as the network player Name, viewed by alls players above each when in the same room.   
+- `PlayerUI.cs` : Used to deal with the networked player instance UI display tha follows a given player to show its health and name  
+- `SpectatorCamera.cs` : Used to set the spectator camera movements  
+
+
+### EditorEnvironment:
+- `AgentSpawner.cs` : Spawns multiple instances of a given model prefab at defined positions, optionally using CLI arguments.
+- `common.cs` : Utility for converting ROS/Gazebo coordinate system (right-handed) to Unity (left-handed) coordinate system.
+- `EnvironmentControlEditor.cs` : Scripts to control the sun and the rain in a scene.
+- `EnvironmentController.cs` : Scripts to control the sun and the rain in a scene.
+- `FpsTracker.cs`: Tracks FPS over the last 1000 frames and saves the results to a CSV file on application quit.
+- `InfiniteSeabed.cs` : Manages an infinite seabed using a 3x3 grid of tiles around the camera.
+- `InputLockManager.cs` :  Handles cursor locking/unlocking and enables or disables camera control accordingly. Useful for toggling between gameplay (mouse locked) and UI interaction (mouse free).
+- `LotusimConnectorEditor.cs` : Custom Unity Editor script for LotusimInterface that lets users select and update the interface type and namespace directly in the Inspector, automatically applying changes and triggering relevant callbacks.
+- `RTFLabelUpdate.cs` :  Displays the Real-Time Factor (RTF) from the ROS simulation as a percentage on a TMP label. Toggles visibility with the 'L' key.
+- `WindSliderController.cs` : Controls wind vector sliders along X, Y, Z axes and publishes their values to a ROS2 topic via TCP/IP.
+ Supports keyboard shortcuts for increment/decrement and reset.
+
+
+### LeapMotion:
+- `LeapMotionMovement.cs` :  Uses Leap Motion hand pose detection to control a CharacterController in 3D space. Supports movement in six directions: forward, back, left, right, up, and down.
+
+
+### lotusim_interface:
+- `commons.cs` : Utility class for converting poses between Gazebo and Unity coordinate systems.
+- `InterfaceFactory.cs` : Factory and driver for creating and updating Lotusim interfaces (ROS2, TCPIP, etc.)
+- `LotusimBaseInterface.cs` : Base abstract class for all interfaces in the Lotusim system. Interfaces populate pose, creation, destruction, and propeller data for vessels. 
+- `LotusimConnector.cs` : Main Unity interface for Lotusim. Wraps LotusimBaseInterface implementations (ROS2, TCPIP). Handles creation, destruction, and updating of vessels, transforms, and animations.
+- `ROSConnectionConfigurator.cs` : Reads ROS IP and port from PlayerPrefs and configures the ROSConnection singleton.
+
+### lotusim_interface/ROS2_interface:
+- `RosInterface.cs` :  Singleton interface for ROS2 communication in Lotusim. Handles vessel pose updates, renderer commands, dynamic vessel commands, and simulation stats.
+
+### lotusim_interface/Tcp_interface:
+- `TcpIpInterface.cs` :  Handles UDP/TCP communication with external clients for vessel updates and commands. Supports thread-safe data reception and processing, including vessel positions and commands.
+- `TCPIPInterfaceTypes.cs` : Contains data structures and JSON converters for vessel info and Unity commands used in TCP/IP communication in Lotusim.
+
+### xr_controller
+- `XR Controller.cs` : Handles movement of the XR camera in 3D space based on directional commands.
+
+---
+
+
+## Executables
+
+An executable version of **LOTUSim** is available in the repository, corresponding to the [`lotusim-generic-scenario`](https://github.com/...) project.  
+It includes the **DefenseScenario** and **Launcher** scenes already built and ready to run.  
+All build details and usage instructions are thoroughly explained in the **README** and **Wiki** of the `lotusim-generic-scenario` section and repository.
+
+>**Note:** If you wish to develop your own scenario or Unity scene, you can integrate it with LOTUSim-core (repo LOTUSim)using the same `lotusim-generic-scenario` framework.  
+Before doing so, make sure to **build your Unity scene** for the desired platform and follow the same **linking process** described in the `lotusim-generic-scenario` documentation to connect Unity with LOTUSim.

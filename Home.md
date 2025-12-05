@@ -1,1 +1,45 @@
-Welcome to the LOTUSim wiki!
+![Home Image](./images/home-img.png)
+
+**LOTUSIM** is a opensource multi-agent simulator built by Naval Group to enhance marine research, development and cooperation. The simulation aims to be a openseas simulator, capable of handling aerial, surface and underwater domain. Currently, this is an alpha release of the simulator with more features being released periodically.
+
+The core philosophy of LOTUSim is modularity and distributed system — allowing users to customize nearly every component of the simulation environment and for computing load to be spread out across computers.
+
+This modularity and distributed system is made possible through different communication protocols (such as ROS2 DDS, WebSocket, etc.). The project is inspired by some previous works [Plankton](https://github.com/Liquid-ai/Plankton), [UUV Sim](https://github.com/uuvsimulator/uuv_simulator), [Xdyn](https://github.com/sirehna/xdyn) and is running on Gazebo and ROS 2.
+
+To start using LOTUSIM, follow the [Getting Started](getting-started) guide to install all necessary software. For detailed customization, refer to the Developer Guide.
+
+## Development Team
+
+This project is a joint collaboration between Naval Group Far East and IRL CROSSING, is still under development and will be updated regularly on release. 
+
+For any enquiry, you can contact [our support](mailto:lotusim_support@navalgroup.com) 
+
+### Full-time staff:
+
+#### Naval Group Far East
+
+| Name | Role |  Since |
+|------|------|-------|
+| [Malcom Neo](https://github.com/malcom-neo) | Tech Lead | 2022 |
+| [Julien Prodhon](https://github.com/julienprodhon) | Software Engineer | 2023 |
+
+#### IRL CROSSING
+
+| Name | Since |
+|------|-------|
+| [Cédric Buche](https://github.com/cedricbuche) | 2023 |
+| [Juliette Grosset](https://github.com/grossetjuliette) | 2024 |
+| [Marie Dubromel](https://github.com/mariedubro) | 2025 |
+
+### Previous members:
+
+| Name | Role | Years Active |
+|------|------|--------------|
+| Hélène Lechêne | Software Engineer | 2023-2025 |
+| Quentin Arzel | Software Engineer | 2023-2025 |
+| Jacob Borthwick-Pellissier | Software Intern | 2025 |
+| Benjamin Deneufve | Software Intern | 2025 |
+| Tanguy Theulier | Software Engineer | 2024 |
+| Raphael Clément | Software Engineer | 2024 |
+| Kérian Fiter | Software Intern | 2024 |
+| Pierig Havez-Bodivit | Software Intern | 2024 |
