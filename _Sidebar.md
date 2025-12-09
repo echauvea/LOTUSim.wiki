@@ -8,7 +8,7 @@
 
 ## [Xdyn user guide](xdyn-user-guide)
 
-# [Setup configurations](setup-configurations)
+# Setup configurations
 
 ## [Gazebo](gazebo-setup)
 
@@ -22,7 +22,7 @@
 - [Launch](generic-scenario#launch-the-simulation)
 - [Navigate Unity Scene](generic-scenario#navigate-in-the-unity-scene)
 
-# [Developer Guide](developer-guide)
+# Developer Guide
 
 ## [Core Development](core-development)
 - [Overview](core-development#overview)
