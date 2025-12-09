@@ -1,10 +1,12 @@
-# Installation 
+## Installation 
 
 Clone the repository in the location: `$HOME/Documents/workspace/lotusim/`
 
 ```sh
 mkdir -p ~/Documents/workspace/lotusim
 cd workspace/lotusim/
+sudo apt update
+sudo apt install -y jq
 git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-scenario
 ```
 
@@ -14,10 +16,10 @@ Or after cloning:
 git submodule update --init --recursive
 ```
 
-# Setup and Source the Packages
+## Setup and Source the Packages
 
 The architecture of the three repositories [LOTUSim](https://github.com/naval-group/LOTUSim), [LOTUSim-unity-modules](https://github.com/naval-group/LOTUSim-Unity-modules), and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
-`lotusim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
+`LOTUSim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
 
 ```sh
 # -------------------- Paths --------------------
@@ -28,7 +30,7 @@ LD_LIBRARY_PATH=$LOTUSIM_PATH/physics:$LD_LIBRARY_PATH
 LOTUSIM_MODELS_PATH=$LOTUSIM_PATH/assets/models
 
 # --- Updated paths for your scenario workspace ---
-LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/
+LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario
 CONFIG_DIR="$LOTUSIM_SCENARIO_WS/src/simulation_run/config"
 UNITY_EXE_PATH="$LOTUSIM_SCENARIO_WS/lotusim_unity_executables/lotusim_scenario_linux/lotusim_scenario.x86_64"
 ```
@@ -43,26 +45,28 @@ source $HOME/lotusim_ws/install/setup.bash
 ```
 
 ```sh
-cd $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/
+cd $HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/
 colcon build
 source install/setup.bash 
 ```
 
 Your setup is now complete, you’re ready to start a simulation!
 
-# Configure the parameters for your simulation
+## Configure the parameters for your simulation
 
-All configuration files are located in: `/lotusim-generic-scenario/src/simulation_run/config/files.json`
+All configuration files are located in: `/LOTUSim-generic-scenario/src/simulation_run/config/files.json`
 
 
 
-## Spawning Agents: Supported Initialization Formats
+### Spawning Agents: Supported Initialization Formats
 
 When spawning an agent in the simulation, the user can initialize its position in **two different ways**, depending on the number of elements provided in the pose array.
 
 There are two accepted formats:
 
-### Geographic Position (GeoPoint)
+---
+
+**1. Geographic Position (GeoPoint)**
 Use this format when providing **latitude and longitude**, with an optional altitude.
 
 Supported inputs:
@@ -73,7 +77,7 @@ When one of these formats is detected, the system automatically sends a **GeoPoi
 
 ---
 
-### Full Pose (vessel_position)
+**2. Full Pose (vessel_position)**
 Use this format when providing a full **6-element pose**, including position and orientation:
 
 - `[x, y, z, roll, pitch, yaw]`
@@ -173,10 +177,10 @@ Below is complete example of a configuration file: `defenseScenario.json`
 Once your configuration is ready, you can launch the simulation:
 
 1. **Set your IP** — Update `ROS_IP`(to know your local IP address:`hostname -I`) in  
-   `lotusim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
+   `LOTUSim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
 
 2. **Launch the Unity executable** — Located at:  
-   `$HOME/Documents/workspace/lotusim/lotusim-generic-scenario/src/linux_executable/lotusim_scenario.x86_64`  
+   `$HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/src/linux_executable/lotusim_scenario.x86_64`  
    _(Make sure the path matches the one defined in `scenario_launch.sh`.)_
 
 3. **In the Unity window**, enter:  
@@ -187,13 +191,13 @@ Once your configuration is ready, you can launch the simulation:
 4. **In the first terminal**, run:
 
     ```sh
-    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json
+    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/LOTUSim-generic-scenario/src/simulation_run/config/defenseScenario.json
     ```
 
     For debugging, append `--debug`:
 
     ```sh
-    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json --debug
+    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/src/simulation_run/config/defenseScenario.json --debug
     ```
 
 5. **In the second terminal**, source workspaces and launch the following bridge to activate these features:
@@ -202,7 +206,7 @@ Once your configuration is ready, you can launch the simulation:
     # Terminal: Source Workspaces
     source /opt/ros/humble/setup.bash
     source $HOME/lotusim_ws/install/setup.bash
-    source $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/install/setup.bash
+    source $HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/install/setup.bash
     ```
 
     This bridge enables communication between Gazebo and ROS 2 for simulation telemetry and environmental effects.
@@ -249,3 +253,66 @@ Once your configuration is ready, you can launch the simulation:
   - X-axis: `1` / `2`  
   - Y-axis: `4` / `5`  
   - Z-axis: `7` / `8`
+
+
+## Use propeller/thrusters
+
+Currently, the propeller have been developped only on the LRAUV.
+
+To use an LRAUV with active propellers, initialise it in the config file `defenseScenario.json` by adding this block:
+
+```json
+"Lrauv_Propeller": {
+  "nb_agents": 1,
+  "poses": [
+    [-2513.0, -2997.0, -100.0, 0.0, 0.0, 0.0]
+  ],
+  "model": "model.sdf",
+  "xdyn": true
+  }
+```
+
+---
+
+### Manual control via ROS topic 
+
+Start the simulation as usual with:
+```sh
+./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/LOTUSim-generic-scenario/src/simulation_run/config/defenseScenario.json
+```
+
+Then open a second terminal:
+
+  ```sh
+  # Terminal: Source Workspaces
+  source /opt/ros/humble/setup.bash
+  source $HOME/lotusim_ws/install/setup.bash
+  source $HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/install/setup.bash
+  ```
+  
+Whenever you are ready to send a propeller command, send in the second terminal:
+  ```sh
+  ros2 topic pub /defenseScenario/lrauvpropeller0/control_lrauv std_msgs/msg/Bool "data:  true"
+  ```
+
+You can change the value of the `rpm` sent by modifying the file `/home/marie/Documents/workspace/lotusim/lotusim-generic-scenario/src/agents/lrauv/lrauv/lrauv_propeller.py`, in this line:
+  ```py
+  self.send_propeller_command(rpm=100.0, pd=0.88) # example to send a propeller command
+  ```
+
+This command will send the defaut high rpm value set in `lrauv_propeller.py`
+  ```sh
+  ros2 topic pub /defenseScenario/lrauvpropeller0/control_lrauv std_msgs/msg/Bool "data:  false"
+  ```
+
+---
+### Propeller with auto-start cycle
+
+Finally, to use the propeller with a cycle between high and low values, simply uncomment the third line in `lrauv_propeller.py`:
+```py
+# Automatically start the RPM sequence on initialization
+# NOTE: Disabled auto-start for development — manual control via ROS topic
+# self.start_sequence()
+```
+
+> NOTE: Don't forget to colcon build any modification of the code and source the repo 
