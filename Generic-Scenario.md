@@ -169,7 +169,7 @@ Below is complete example of a configuration file: `defenseScenario.json`
 
 Once your configuration is ready, you can launch the simulation:
 
-1. **Set your IP** — Update `ROS_IP` in  
+1. **Set your IP** — Update `ROS_IP`(to know your local IP address:`hostname -I`) in  
    `lotusim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
 
 2. **Launch the Unity executable** — Located at:  
