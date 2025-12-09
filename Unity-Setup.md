@@ -24,6 +24,11 @@ Use this command :
 git clone --recurse-submodules <git url>
 ```
 
+And after cloning:
+```sh
+git submodule update --remote --merge
+```
+
 2. Add & open the project on Unity Hub.
 3. Open one of the scenes
 4. Enjoy !
