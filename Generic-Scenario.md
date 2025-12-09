@@ -18,7 +18,7 @@ git submodule update --init --recursive
 
 ## Setup and Source the Packages
 
-The architecture of the three repositories [LOTUSim](https://github.com/naval-group/LOTUSim), [LOTUSim-unity-modules](https://github.com/naval-group/LOTUSim-Unity-modules), and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
+The architecture of the repositories [LOTUSim](https://github.com/naval-group/LOTUSim) and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
 `LOTUSim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
 
 ```sh
