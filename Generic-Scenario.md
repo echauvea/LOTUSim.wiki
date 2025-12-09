@@ -33,11 +33,10 @@ CONFIG_DIR="$LOTUSIM_SCENARIO_WS/src/simulation_run/config"
 UNITY_EXE_PATH="$LOTUSIM_SCENARIO_WS/lotusim_unity_executables/lotusim_scenario_linux/lotusim_scenario.x86_64"
 ```
 
-Open two terminals, do these commands:
-
-### Terminal 1: Build and Source
+Open a terminal, do these commands to build and source:
 
 ```sh
+# Build and Source
 source /opt/ros/humble/setup.bash
 lotusim clean_build
 source $HOME/lotusim_ws/install/setup.bash
