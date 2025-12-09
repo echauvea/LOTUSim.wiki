@@ -188,22 +188,20 @@ Once your configuration is ready, you can launch the simulation:
     ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json
     ```
 
-    For debugging, append `-debug`:
+    For debugging, append `--debug`:
 
     ```sh
-    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json -debug
+    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json --debug
     ```
 
-5. **In the second terminal** launch the following bridge to activate these features:
+5. **In the second terminal**, source workspaces and launch the following bridge to activate these features:
 
-   ```
-   
-
-```sh
-source /opt/ros/humble/setup.bash
-source $HOME/lotusim_ws/install/setup.bash
-source $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/install/setup.bash
-```
+    ```sh
+    # Terminal: Source Workspaces
+    source /opt/ros/humble/setup.bash
+    source $HOME/lotusim_ws/install/setup.bash
+    source $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/install/setup.bash
+    ```
 
     This bridge enables communication between Gazebo and ROS 2 for simulation telemetry and environmental effects.
 
@@ -234,7 +232,7 @@ source $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/install/setup.
     - `wind_ros_to_gz_bridge` → Transfers wind and environmental data
     - `stats_gz_to_ros_bridge` → Transfers simulation statistics such as simulation time and RTF
 
-6. Terminals for the physics will open automatically and the simulation will start
+6. **Terminals for the physics** will open automatically and the simulation will start
 
 >When the connection LOTUSim-Unity is done, in the Unity window, at the top left corner, the arrows will go from red to blue
 
