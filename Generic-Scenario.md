@@ -10,13 +10,13 @@ sudo apt install -y jq
 git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-scenario
 ```
 
-Or after cloning:
+And after cloning:
 
 ```sh
-git submodule update --init --recursive
+git submodule update --remote --merge
 ```
 
-## Setup and Source the Packages
+## Setup and Source the PackagesSubmodule path 'Submodules/ROS-TCP-Endpoint': merged in '3e3db753c916356f8e32fb602b02fc5dbc1764f1'
 
 The architecture of the repositories [LOTUSim](https://github.com/naval-group/LOTUSim) and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
 `LOTUSim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
