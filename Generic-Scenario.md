@@ -190,13 +190,13 @@ Once your configuration is ready, you can launch the simulation:
 4. **In the first terminal**, run:
 
     ```sh
-    ./src/simulation_run/executable/scenario_launch.sh --config /home/marie/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json
+    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json
     ```
 
     For debugging, append `-debug`:
 
     ```sh
-    ./src/simulation_run/executable/scenario_launch.sh --config /home/marie/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json -debug
+    ./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/src/simulation_run/config/defenseScenario.json -debug
     ```
 
 5. In the second terminal launch the following bridge to activate these features:
