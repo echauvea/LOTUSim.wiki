@@ -1,33 +1,34 @@
+# Installation 
 
-# Setup and Source the Packages
-
-The architecture of the three repositories is defined in:  
-`lotusim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
+Clone the repository in the location: `$HOME/Documents/workspace/lotusim/`
 
 ```sh
-# -------------------- Paths --------------------
-PATH=$HOME/lotusim_ws/src/lotusim/physics:$HOME/lotusim_ws/src/lotusim/launch:$PATH
-LOTUSIM_WS=$HOME/lotusim_ws
-LOTUSIM_PATH=$LOTUSIM_WS/src/lotusim
-LD_LIBRARY_PATH=$LOTUSIM_PATH/physics:$LD_LIBRARY_PATH
-LOTUSIM_MODELS_PATH=$LOTUSIM_PATH/assets/models
-
-# --- Updated paths for your scenario workspace ---
-LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/lotusim-generic-scenario/
-CONFIG_DIR="$LOTUSIM_SCENARIO_WS/src/simulation_run/config"
-UNITY_EXE_PATH="$HOME/Desktop/lotusim_scenario/lotusim_scenario.x86_64"
-```
-
-Clone the repository in the correct location (or update paths accordingly):
-
-```sh
-git clone --recurse-submodules <git url>
+git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-scenario
 ```
 
 Or after cloning:
 
 ```sh
 git submodule update --init --recursive
+```
+
+# Setup and Source the Packages
+
+The architecture of the three repositories [LOTUSim](https://github.com/naval-group/LOTUSim), [LOTUSim-unity-modules](https://github.com/naval-group/LOTUSim-Unity-modules), and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
+`lotusim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
+
+```sh
+# -------------------- Paths --------------------
+PATH=$HOME/lotusim_ws/src/lotusim/physics:$HOME/lotusim_ws/src/LOTUSim/launch:$PATH
+LOTUSIM_WS=$HOME/lotusim_ws
+LOTUSIM_PATH=$LOTUSIM_WS/src/LOTUSim
+LD_LIBRARY_PATH=$LOTUSIM_PATH/physics:$LD_LIBRARY_PATH
+LOTUSIM_MODELS_PATH=$LOTUSIM_PATH/assets/models
+
+# --- Updated paths for your scenario workspace ---
+LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/lotusim-generic-scenario/
+CONFIG_DIR="$LOTUSIM_SCENARIO_WS/src/simulation_run/config"
+UNITY_EXE_PATH="$LOTUSIM_SCENARIO_WS/lotusim_unity_executables/lotusim_scenario_linux/lotusim_scenario.x86_64"
 ```
 
 Open two terminals, do these commands:
