@@ -28,7 +28,7 @@ LD_LIBRARY_PATH=$LOTUSIM_PATH/physics:$LD_LIBRARY_PATH
 LOTUSIM_MODELS_PATH=$LOTUSIM_PATH/assets/models
 
 # --- Updated paths for your scenario workspace ---
-LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/lotusim-generic-scenario/
+LOTUSIM_SCENARIO_WS=$HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/
 CONFIG_DIR="$LOTUSIM_SCENARIO_WS/src/simulation_run/config"
 UNITY_EXE_PATH="$LOTUSIM_SCENARIO_WS/lotusim_unity_executables/lotusim_scenario_linux/lotusim_scenario.x86_64"
 ```
@@ -40,6 +40,9 @@ Open a terminal, do these commands to build and source:
 source /opt/ros/humble/setup.bash
 lotusim clean_build
 source $HOME/lotusim_ws/install/setup.bash
+```
+
+```sh
 cd $HOME/Documents/workspace/lotusim/lotusim-generic-scenario/
 colcon build
 source install/setup.bash 
