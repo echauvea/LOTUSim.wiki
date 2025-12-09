@@ -3,6 +3,8 @@
 Clone the repository in the location: `$HOME/Documents/workspace/lotusim/`
 
 ```sh
+mkdir -p ~/Documents/workspace/lotusim
+cd workspace/lotusim/
 git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-scenario
 ```
 
