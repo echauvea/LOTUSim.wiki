@@ -21,7 +21,7 @@ And the `Tobii Ghost v1.14.1` (https://gaming.tobii.com/getstarted/?bundle=tobii
 1. Get the Unity project
 Use this command :
 ```bash
-git clone --recurse-submodules <git url>
+git clone --recurse-submodules https://github.com/naval-group/LOTUSim-Unity-modules
 ```
 
 And after cloning:
