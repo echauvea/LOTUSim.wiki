@@ -3,8 +3,9 @@
 Clone the repository in the location: `$HOME/Documents/workspace/lotusim/`
 
 ```sh
+cd
 mkdir -p ~/Documents/workspace/lotusim
-cd workspace/lotusim/
+cd Documents/workspace/lotusim/
 sudo apt update
 sudo apt install -y jq
 git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-scenario
@@ -13,10 +14,11 @@ git clone --recurse-submodules https://github.com/naval-group/LOTUSim-generic-sc
 And after cloning:
 
 ```sh
+cd LOTUSim-generic-scenario
 git submodule update --remote --merge
 ```
 
-## Setup and Source the PackagesSubmodule path 'Submodules/ROS-TCP-Endpoint': merged in '3e3db753c916356f8e32fb602b02fc5dbc1764f1'
+## Setup and Source the Packages
 
 The architecture of the repositories [LOTUSim](https://github.com/naval-group/LOTUSim) and [Generic Scenario](https://github.com/naval-group/LOTUSim-generic-scenario) is defined in:  
 `LOTUSim-generic-scenario/src/simulation_run/executable/scenario_launch.sh`
@@ -278,7 +280,7 @@ To use an LRAUV with active propellers, initialise it in the config file `defens
 
 Start the simulation as usual with:
 ```sh
-./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents//workspace/lotusim/LOTUSim-generic-scenario/src/simulation_run/config/defenseScenario.json
+./src/simulation_run/executable/scenario_launch.sh --config $HOME/Documents/workspace/lotusim/LOTUSim-generic-scenario/src/simulation_run/config/defenseScenario.json
 ```
 
 Then open a second terminal:
