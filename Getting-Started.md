@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Overview
 
 Currently, LOTUSim supports these platforms
@@ -49,13 +47,13 @@ See the documentation [Developer Guide](Core-Development) for more details.
 These are included in the binary version for academic and research purposes.
 
 ### [LRAUV](https://github.com/osrf/lrauv)  
-![LRAUV](/images/LRAUV.gif)
+![LRAUV](images/LRAUV.gif)
 
 ### [DTMB](https://www.researchgate.net/figure/DTMB-5415-model-hull_fig1_242738153)
-![](/images/dtmb.jpeg)
+![](images/dtmb.jpeg)
 
 ### [BlueROV 2](https://github.com/UUVControl/bluerov2)  
-![BlueROV2](/images/bluerov2.jpg)
+![BlueROV2](images/bluerov2.jpg)
 
 
 # Installation
