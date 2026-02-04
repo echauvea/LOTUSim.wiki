@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Overview
 
 Currently, LOTUSim supports these platforms
@@ -44,7 +46,9 @@ See the documentation [Developer Guide](Core-Development) for more details.
 
 ## Default Models
 
-These are included in the binary version for academic and research purposes.
+The simulation comes with a few models simple models for academic and research purposes..
+
+For more information about models in the simulation, please check out [this page](Platform_Model_Characteristics)
 
 ### [LRAUV](https://github.com/osrf/lrauv)  
 ![LRAUV](images/LRAUV.gif)
