@@ -3,6 +3,7 @@
 # [Getting started](getting-started)
 - [Installation](getting-started#installation)
 - [Quick start](getting-started#quick-start)
+- [Model info](Platform_Model_Characteristics)
 - [Maintainer guide](getting-started#maintainer-guide)
 - [FAQ](getting-started#faq)
 
