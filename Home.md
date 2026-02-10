@@ -12,7 +12,7 @@ To start using LOTUSim, follow the [Getting Started](getting-started) guide to i
 
 This project is a joint collaboration between Naval Group Far East and IRL CROSSING, is still under development and will be updated regularly on release. 
 
-For any enquiry, you can contact [our support](mailto:lotusim_support@navalgroup.com) 
+For any enquiry, you can contact [our support](mailto:lotusim_support@naval-group.com) : lotusim_support@naval-group.com
 
 ### Full-time staff:
 
