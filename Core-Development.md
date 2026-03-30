@@ -4,7 +4,8 @@
 
 ## Architecture
 
-![Architecture](/images/lotusim-architecture.svg)
+![Architecture](images/lotusim-architecture.svg)
+Note: The gear icon indicates that these are under-development.
 
 Gazebo is used as the core simulation framework to reduce development and maintenance effort. By leveraging Gazebo’s existing libraries—such as SDF/text parsing, time management, and physics solvers—we avoid reinventing common infrastructure and can focus on simulation-specific functionality.
 
