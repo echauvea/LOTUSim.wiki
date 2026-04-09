@@ -134,7 +134,7 @@ export PATH=$LOTUSIM_PATH/physics/:$LOTUSIM_PATH/launch:$PATH
 source $LOTUSIM_PATH/launch/bash_completion.sh
 EOF
 
-chmod -R +x "$HOME/lotusim_ws/src/lotusim/launch"/*
+chmod -R +x "$HOME/lotusim_ws/src/LOTUSim/launch"/*
 source ~/.bashrc
 ```
 
