@@ -8,6 +8,11 @@ This modularity and distributed system is made possible through different commun
 
 To start using LOTUSim, follow the [Getting Started](getting-started) guide to install all necessary software. For detailed customization, refer to the Developer Guide.
 
+## Video
+A demonstrative video of LOTUSim is available on YouTube:
+
+[![LOTUSim Video - IROS2026](https://img.youtube.com/vi/iXDz8ZqSpq4/0.jpg)](https://www.youtube.com/watch?v=iXDz8ZqSpq4)
+
 ## Development Team
 
 This project is a joint collaboration between Naval Group Far East and IRL CROSSING, is still under development and will be updated regularly on release. 
