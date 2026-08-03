@@ -108,7 +108,7 @@ mkdir -p lotusim_ws/src
 cd lotusim_ws/src
 
 # The core lotusim
-git clone https://github.com/naval-group/LOTUSim.git
+git clone --branch v0.1.0 https://github.com/naval-group/LOTUSim.git
 ```
 
 - If you want to use the UI: 
@@ -145,7 +145,7 @@ lotusim install
 ---
 
 ## Install Unity 
-(TO be changed to git clone the public repo)
+(To be changed to git clone the public repo)
 1. Download the [Unity Hub](https://unity.com/download) and follow the onscreen installation guide.
 2. Register a UDN account. Sign in, choose your license type, and install the Unity Editor.
 3. Use Unity version **_2022.3.18f1_** (used for HDRP water system).
