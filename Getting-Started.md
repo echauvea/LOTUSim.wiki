@@ -108,7 +108,11 @@ mkdir -p lotusim_ws/src
 cd lotusim_ws/src
 
 # The core lotusim
-git clone --branch v0.1.0 https://github.com/naval-group/LOTUSim.git
+git clone https://github.com/naval-group/LOTUSim.git
+
+# Check out latest tag
+cd LOTUSim
+git checkout v0.1.0
 ```
 
 - If you want to use the UI: 
