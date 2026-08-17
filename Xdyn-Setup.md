@@ -1,41 +1,28 @@
-Here is a brief tutorial about parameterizing Xdyn yaml file, for more information, please check the Physics implementation page in the Developer guide. 
-Be careful about the indentation in the YAML file, many errors can come from this.
+A practical guide to configuring your vessel's `.yml` dynamics file for use in LOTUSim. For the underlying concepts (reference frames, conventions, how xdyn works as a tool), see [Understanding Xdyn](understanding-xdyn). For the catalog of available force and propeller types, see [Forces & Propulsion (Xdyn)](forces-&-propulsion-(xdyn)). For a worked example, see [Add a force or propeller](tutorial#add-a-force-or-propeller) in the Tutorial.
+ 
+> ⚠️ Watch your indentation. Most Xdyn YAML errors come from inconsistent indentation, not invalid content.
 
-First, you need to setup your environment and constants. 
-After that, you can define your bodies, the forces applied to them and eventually some propellers models. In case you have propellers, you will have to define the commands.
-Finally define the outputs if you need (vessels positions, etc.)
+A `.yml` file has four groups of sections:
 
-Each Xdyn yaml config file consists of multiple sections:
-- `rotations convention`
-- `environmental constants`
-- `environment models`
-- `bodies`
-- `commands` (optional)
-- `setpoints` (optional)
-- `controllers` (optional)
-- `output` (optional)
+| Group | Sections | Required? |
+|---|---|---|
+| [Environment](#environment) | `rotations convention`, `environmental constants`, `environment models` | Yes |
+| [Bodies](#bodies) | `bodies` | Yes |
+| [Commands](#commands) | `commands`, `setpoints`, `controllers` | Only if you have propellers/controllers |
+| [Output](#output) | `output` | No |
 
-For more clarity, we group thoses sections into the following categories:
-- [Environment](#environment) : `rotations convention`, `environmental constants`, `environment models`
-- [Bodies](#bodies) : `bodies`
-- [Commands](#commands) : `commands`, `setpoints`, `controllers`
-- [Output](#output) : `output`
+---
 
+## Environment
 
-# Environment
+**Rotations convention** -> don't change this! it's the only convention support atm:
 
-## Rotations convention & Constants
-
-Please don't change these convention, this is the only one supported right now.
 ```yml
-rotations convention: [psi, theta', phi'']
-```
-this is
-```yml
-yaw, pitch, roll
+rotations convention: [psi, theta', phi''] # yaw, pitch, roll
 ```
 
-You can change the following constants for your own use-cases.
+**Environmental constants** - global to the whole simulation (see the note in [Forces & Propulsion Types](forces-&-propulsion-(xdyn)#forces-available)):
+
 ```yml
 environmental constants:
 	g: {value: 9.81, unit: m/s^2}
@@ -43,141 +30,26 @@ environmental constants:
 	nu: {value: 1.18e-6, unit: m^2/s}
 ```
 
-## Models
-```yml
-environment models:
-```
-There are 3 different possible environment models:
-- [Wave models](#waves)
-- [Wind models](#wind) (optional)
-- [Current models](#underwater-currents) (optional)
+ 
+**Environment models** - waves, wind, and current. Pick at most one of each:
 
-### Waves
+| Type | Minimal example |
+|---|---|
+| Flat sea (no waves) | `- model: no waves`<br>`  constant sea elevation in NED frame: {value: 0, unit: m}` |
+| Airy waves | See [Understanding Xdyn](understanding-xdyn#wave-models) for the full spectral/directional setup |
+| No wind | `- model: no wind` (default if omitted) |
+| Uniform wind | `- model: uniform wind`<br>`  velocity: {unit: m/s, value: 8}`<br>`  direction: {unit: deg, value: 135}` |
+| Ekman current | `- model: ekman current`<br>`  velocity: {value: 1, unit: m/s}`<br>`  wind angle: {value: 0, unit: rad}` |
+ 
+Only one current model is supported at a time.
+ 
+---
 
-##### Airy
+## Bodies
 
-The currently available `spectral densities` are 
-- `dirac`
-- `bretschneider`
-- `pierson-moskowitz`
-- `jonswap`
-
-The possible `directional spreading` are 
-- `dirac`
-- `cos2s`
-
-```yml
-- model: waves
-  discretization:
-	ndir: 16
-	nfreq: 32
-	omega min: {value: 0.5, unit: rad/s}
-	omega max: {value: 5, unit: rad/s}
-	energy fraction: 1
-  spectra:
-	- model: airy
-	depth: {value: 1000, unit: m}
-	seed of the random data generator: 2
-	stretching:
-		delta: 1
-		h: {unit: m, value: 0}
-	directional spreading:
-		type: cos2s
-		s: 2
-		waves propagating to: {value: 0, unit: deg}
-	spectral density:
-		type: jonswap
-		Hs: {value: 6, unit: m}
-		Tp: {value: 12, unit: s}
-		gamma: 1.2
-```
-More information is available to setup the airy waves model [here](Physics-implementation#possible-waves-setup).
-
-##### Flat
-You can also choose to have a flat sea using the `no wave` model.
-```yml
-- model: no waves
-  constant sea elevation in NED frame: {value: 0, unit: m}
-```
-Please don't forget that you still need to mention the height of the sea in the world frame.
-
-### Wind
-
-The currently wind models are stationnary wind models based on the altitude
-
-##### Log Wind 
-```yml
-- model: wind
-  velocity: {unit: m/s, value: 8}
-  direction: {unit: rad, value: 1}
-  alpha: 0.11,
-  reference height: {unit: m, value: 10}
-```
-
-##### Uniform Wind
-```yml
-- model: wind
-  velocity: {unit: m/s, value: 10}
-  direction: {unit: rad, value: 1}
-  alpha: 0.11,
-  reference height: {unit: m, value: 10}
-```
-
-### Underwater currents
-
-Here are the four current models availables in Xdyn for now, please maek sure you only use one at a time, multiple water currents are not avalaible yet.
-You can find the details about all these currents in the [developer section](Physics-implementation#underwater-currents)
-
-##### Ekman
-```yml
-- model: ekman current
-  seabed: heightmap.png
-  dTop: 10
-  dBottom: 100
-  velocity: { value: 1, unit: m/s }
-  U10: { value: 1, unit: m/s }
-  wind angle: { value: 0, unit: rad }
-```
-
-<!-- ##### ISSC
-```yml
-- model: issc current
-  orientation: { value: 0, unit: rad }
-  mean velocity: { value: 1, unit: m/s }
-  tide velocity: { value: 1, unit: m/s }
-  upper depth: { value: 100, unit: m }
-  U10: { value: 1, unit: m/s }
-```
-##### NOC
-```yml
-- model: noc current
-  orientation: { value: 0, unit: rad }
-  mean velocity: { value: 1, unit: m/s }
-  upper depth: { value: 10, unit: m }
-  lower depth: { value: 100, unit: m }
-```
-##### DNVRP
-```yml
-- model: dnvrp current
-  orientation: { value: 0, unit: rad }
-  Vw0: { value: 1, unit: m/s }
-  alpha: 1
-  upper depth: { value: 10, unit: m }
-``` -->
-
-# Bodies
-```yml
-bodies: 
-  - name: body_name
-    mesh: body.stl
-```
-To use your own vessels models inside Xdyn you need to define these:
-- [Initial position]()
-- [Body characteristics](#body-characteristics)
-- [Forces](#forces)
-- [Propellers](#propellers) (optional)
-
-## Initial position
+Each vessel is a `bodies` list entry. Four things to define:
+ 
+**1. Initial position & velocity**
 
 ```yml
 position of body frame relative to mesh:
@@ -210,43 +82,11 @@ initial velocity of body frame relative to NED:
 	r: {value: 0, unit: rad/s}
 ```
 
-## Body characteristics
-```yml
-dynamics:
-	hydrodynamic forces calculation point in body frame:
-		x: {value: 0.696, unit: m}
-		y: {value: 0, unit: m}
-		z: {value: 1.418, unit: m}
-	centre of inertia:
-		frame: body_name
-		x: {value: 0.258, unit: m}
-		y: {value: 0, unit: m}
-		z: {value: 0.432, unit: m}
-```
+**2. Body characteristics**
 
-```yml
-rigid body inertia matrix at the center of gravity and projected in the body frame:
-	frame: body_name
-	row 1: [253310,0,0,0,0,0]
-	row 2: [0,253310,0,0,0,0]
-	row 3: [0,0,253310,0,0,0]
-	row 4: [0,0,0,1.522e6,0,0]
-	row 5: [0,0,0,0,8.279e6,0]
-	row 6: [0,0,0,0,0,7.676e6]
-```
+Mass, inertia, center of gravity: see [Understanding Xdyn](understanding-xdyn#defining-simulated-bodies) for full field descriptions.
 
-```yml
-added mass matrix at the center of gravity and projected in the body frame:
-	frame: body_name
-	row 1: [3.519e4,0,0,0,0,0]
-	row 2: [0,3.023e5,0,0,0,0]
-	row 3: [0,0,1.980e5,0,0,0]
-	row 4: [0,0,0,3.189e5,0,0]
-	row 5: [0,0,0,0,8.866e6,0]
-	row 6: [0,0,0,0,0,6.676e6]
-```
-
-## Forces
+**3. Forces**
 ```yml
 external forces:
 ```
@@ -345,7 +185,7 @@ The choice of the appropriate dampings force is complex. Please refer to the [Xd
 	z: {value: 1.418, unit: m}
 ```
 
-## Propellers
+**4. Propellers** 
 
 Currently, there are 3 propellers models in Xdyn:
 - [Kt(J) & Kq(J)](#ktj--kqj)
@@ -424,7 +264,7 @@ Currently, there are 3 propellers models in Xdyn:
   blade area ratio AE/A0: 0.55
   diameter: {value: 1.925, unit: m}
 ```
-## Controll Surfaces
+## Control Surfaces
 ```
 model: hydrodynamic polar
   name: centreboard
@@ -443,13 +283,14 @@ model: hydrodynamic polar
   take waves orbital velocity into account: false
 
 ```
+---
 
-# Commands
+## Commands
 
-This section is about the commad setup of the propellers defined just above. There are different ways to do it in Xdyn.
+Once you've added a propeller or controlled force, you need to tell it what to do. Two options:
 
-### Static
-This is the basic static command that sets a specific rpm at a specific time. Please make sure the number of values in `rpm` are the same as in `t` and `P/D`.
+**Static** - a fixed command schedule over time:
+
 ```yml
 commands:
 - name: propeller
@@ -458,8 +299,10 @@ commands:
   P/D: {unit: 1, values: [1.06,1.06,1.06,1.06]}
 ```
 
-### PID
-There is a PID controller model in Xdyn, for this you need to define the setpoints, and link it inside the `controllers` section, aswell as the name of the propeller in the `command`.
+`t`, `rpm`, and `P/D` must all have the same number of values.
+ 
+**PID controller** - closed-loop control toward a setpoint, e.g. holding a heading:
+
 ```yaml
 setpoints:
 - t: [0,10,30,60]
@@ -479,64 +322,28 @@ controllers:
 	Kd: -1
 ```
 
-# Output
+---
 
-In Xdyn, you can output waves caracteristics (height, spectra) and bodies caracteristics (position, velocity, forces applied on it)
+## Output
 
-## Environmnent
+Add an `output` section to export vessel state, forces, or wave data.
 
-The only output format for environmnent export is HDF5.
+**Vessel position/velocity:**
 
-### Waves elevation
-
-To export waves heigt, you first need to add the below description into the `model: waves` section in `environment`:
-```yml
-output:
-  frame of reference: NED
-  mesh:
-  	xmin: {value: 1, unit: m}
-	xmax: {value: 5, unit: m}
-	nx: 5
-	ymin: {value: 1, unit: m}
-	ymax: {value: 3, unit: m}
-	ny: 6
-```
-And then the file name by including `waves` in `data`
-```yml
-output:
-- format: hdf5
-  filename: env.h5
-  data: [waves]
-```
-
-### Waves spectra
-
-You just need to mention the keyword `spectra` in `data`:
-```yml
-output:
-- format: hdf5
-  filename: env.h5
-  data: [spectra]
-```
-
-## Bodies
-
-You can export almost all the data you want from the bodies in Xdyn
-
-### State
-You can export all the positions (`x`,`y`,`z`,`psi`,`theta`,`phi`,`qr`,`qi`,`qj`,`qk`) and velocities (`u`,`v`,`w`,`p`,`q`,`r`) of the bodies.
-```yml
+```yaml
 output:
 - format: csv
   filename: output.csv
   data: [x(dtmb), y(dtmb), z(dtmb), psi(dtmb), theta(dtmb), phi(dtmb)]
 ```
 
-### Forces
-You can export each force applied on the bodies (`Fx`,`Fy`,`Fz`,`Mx`,`My`,`Mz`), and also sum of forces.
-```yml
+**Forces applied to a body:**
+ 
+```yaml
 output:
 - format: hdf5
   filename: output.h5
-  data: [Fx(modèle,corps,repère), Mx(sum of forces,corps,repère)]
+  data: [Fx(gravity, dtmb, dtmb), Mx(sum of forces, dtmb, NED)]
 ```
+
+Supported formats: `csv`, `tsv`, `json`, `hdf5`. See [Understanding Xdyn](understanding-xdyn#outputs) for the full list of exportable values (states, forces, propeller commands, wave elevation).

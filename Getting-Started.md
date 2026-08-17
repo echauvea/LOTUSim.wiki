@@ -1,135 +1,52 @@
-[[_TOC_]]
+Get LOTUSim installed and running a live example in about 10 minutes!
 
-# Overview
+## Supported Platforms
 
-Currently, LOTUSim supports these platforms
 | OS | ROS2 |  Gazebo |
 |------|------|-------|
 | Ubuntu 22.04 | humble | harmonic |
 | Ubuntu 24.04 | jazzy | harmonic |
-| Windows 11 (not actively supported) | jazzy | harmonic |
+| Windows 11 | - | - |
 
+> **Windows users:** native install is not actively supported. You can use **Option A (Docker)** below, or **Option B** after setting up WSL 2 (steps at the end of Option B). 
 
-## Core systems
+## Install
 
-LOTUSim is a modular system consisting of the following modular systems.  
-
-This flexibility ensures that users can tailor the simulator to their specific research or operational needs.
-
-See the documentation [Developer Guide](Core-Development) for more details.
-
-### Multi-Agent System
-- Manages all assets in the world.
-- Highly customizable — users can define behaviors via scripts.
-
-### Physics System
-- Supports external physics engines.
-- Default physics engine is [xdyn](https://github.com/sirehna/xdyn)
-- Default protocols are provided, and users can integrate their own using the [Developer Guide](Core-Development).
-
-### Rendering System
-- Compatible with external renderers.
-- Default rendering engine is [Unity](https://unity.com) 
-- The rendering pipeline is detailed in the [Developer Guide](Core-Development).
-
-### User Interface
-- Comes with a backend command system.
-- Users can develop custom frontends or use the default one.
-
-### 🚧 Sensor System (2026)
-- A fully open sensor interface is under development.
-
-### 🚧 Control and Navigation system (2026)
-
-### 🚧 Vessel Interaction System (TBD)
-- A fully open interaction system between models is planned.
-
-## Default Models
-
-The simulation comes with a few models simple models for academic and research purposes..
-
-For more information about models in the simulation, please check out [this page](Platform_Model_Characteristics)
-
-### [LRAUV](https://github.com/osrf/lrauv)  
-![LRAUV](images/LRAUV.gif)
-
-### [DTMB](https://www.researchgate.net/figure/DTMB-5415-model-hull_fig1_242738153)
-![](images/dtmb.jpeg)
-
-### [BlueROV 2](https://github.com/UUVControl/bluerov2)  
-![BlueROV2](images/bluerov2.jpg)
-
-
-# Installation
-
-## Using docker
+### Option A - Using Docker
 ```
 docker pull ghcr.io/naval-group/lotusim:latest
 docker run -it ghcr.io/naval-group/lotusim:latest
 ```
 
-## Installing LOTUSim from source
-<details>
-  <summary><strong>For Windows users, load Ubuntu in Windows</strong></summary>
-  The best method to run LOTUSim on Windows is to run it in WSL2 (Windows Subsystem for Linux).
+Once the container is running, skip ahead to **[Quick-start Example](#quick-start-example)**.
 
-  If you face network issues along the way, do take note of window's firewall rules.
 
-  ### 1) Download WSL
-  1. Open powershell as adminstrator
-  2. Run the following command to install ubuntu 22.04
-  ```powershell 
-  wsl --install -d Ubuntu-22.04
-  ```
-  ### 2) Run the following command
-  WSL uses virtualized NAT VM network instead of host's network stack directly. 
-  
-  To use the host's network stack for ROS2 discovery to work out-of-box,
-  run the following commands
-  
-  ```powershell
-  notepad $env:USERPROFILE\.wslconfig
-  ``` 
+### Option B - From source
 
-  Add the following into the file
-  ```
-  ini[wsl2] 
-  networkingMode=mirrored
-  ```
+**0. Prerequisites**
 
-  ### 3) Run WSL with admin rights
-</details>
+- Ubuntu 22.04 or 24.04
+- Matching ROS 2 version installed (see table above)
 
-### In Ubuntu environment
-1. Create Workspace
+**1. Create your workspace**
+
+The following will clone LOTUSim core, its hydrodynamics engine, and the web UI.
+> **Recommended:** keep the default directory structure and names below. Several files reference these paths. You can rename things later once you're comfortable with the layout.
+
 ```bash
 cd
 mkdir -p lotusim_ws/src
 cd lotusim_ws/src
-
-# The core lotusim
-git clone https://github.com/naval-group/LOTUSim.git
-
-# Check out latest tag
-cd LOTUSim
-git checkout v0.1.0
+git clone https://github.com/naval-group/LOTUSim
+git clone https://github.com/naval-group/LOTUSim-Xdyn
+git clone https://github.com/naval-group/LOTUSim-UI-backend
+git clone https://github.com/naval-group/LOTUSim-UI-frontend
 ```
 
-- If you want to use the UI: 
-```
-# The frontend and backend for lotusim
-git clone https://github.com/naval-group/LOTUSim-UI-backend.git
-git clone https://github.com/naval-group/LOTUSim-UI-frontend.git
-```
-
-- If you want to use the repository to launch generic scenario for lotusim (ROS2): see the documentation [Generic Scenario](Generic-Scenario) to install it.
-
-2. Adding Environment Variables
-
-It is **recommended** that you follow the default directory but feel free to change the directory if required.
+2. **Install LOTUSim and dependencies**
 
 ```bash
-cat <<EOF >> ~/.bashrc
+cat <<'EOF' >> ~/.bashrc
 export LOTUSIM_WS=$HOME/lotusim_ws
 export LOTUSIM_PATH=$LOTUSIM_WS/src/LOTUSim
 export LD_LIBRARY_PATH=$LOTUSIM_PATH/physics
@@ -140,160 +57,103 @@ EOF
 
 chmod -R +x "$HOME/lotusim_ws/src/LOTUSim/launch"/*
 source ~/.bashrc
-```
-
-3. Install LOTUSim and dependencies
-```bash
 lotusim install
 ```
+
+You should see `LOTUSim build successfully!` and `UI installation complete!` at the end of the output.
+
+✅ **You're all set! Let's try an example.**
+
+
+<details>
+  <summary><strong>Windows users: running from source using WSL2</strong></summary>
+  If you'd rather run the source install than Docker on Windows, the best way is inside WSL2 (Windows Subsystem for Linux).
+
+**1. Install WSL**
+
+Open PowerShell as adminstrator and run:
+```powershell 
+wsl --install -d Ubuntu-22.04
+```
+
+**2. Enable mirrored networking**
+
+WSL uses a virtualised NAT network by default. To let ROS2 discovery work out-of-box, switch to the host's network stack:  
+```powershell
+notepad $env:USERPROFILE\.wslconfig
+``` 
+Add this into the file
+```ini
+[wsl2] 
+networkingMode=mirrored
+```
+
+**3. Run WSL with admin rights**
+
+Then follow the **Option B** steps above from inside your WSL Ubuntu shell.
+
+If you hit network issues, check your Windows Firewall rules. Mirrored networking can be blocked by default on some setups.
+
+</details>
+
 ---
 
-## Install Unity 
-(To be changed to git clone the public repo)
-1. Download the [Unity Hub](https://unity.com/download) and follow the onscreen installation guide.
-2. Register a UDN account. Sign in, choose your license type, and install the Unity Editor.
-3. Use Unity version **_2022.3.18f1_** (used for HDRP water system).
-4. Clone the Unity project:
-```bash
-git clone --recurse-submodules https://github.com/naval-group/LOTUSim-Unity-modules.git
-```
-5. Add and open the project in Unity Hub.
-6. Open one of the scenes.
+# Quick-start Example
 
+1. **Run LOTUSim**
 
-# Quick-start
+Open a terminal and run the command below. This starts the required plugins for rendering, physics simulation, and waypoint following so you can interact with a platform model.
 
-## LOTUSim web UI
-The web UI is made aid user to pass commands to LOTUSim and have a system overview.
-```
-lotusim ui
-```
-
-## Unity 
-To visualise, use [Unity](Unity-Setup).
-
-
-## Running LOTUSim
 ```bash
 lotusim run
 ```
 
-## Running physics engine
-This example will run xdyn, the default physics engine of LOTUSim
+2. **Launch the Web UI**
 
-Run xdyn for lrauv underwater
+In another terminal, run:
 
+```
+lotusim ui
+```
+
+3. **Open the Web UI**
+
+In your browser, go to:
+[http://localhost:5173/](http://localhost:5173/)
+
+4. **Start a Scenario**
+
+In the Web UI, under "Launch Scenario" on the left panel, select "demo.yaml", then click "Launch Scenario" button. You should see an arrow representing an LRAUV appear and start moving.
+
+🎉 **That's it, LOTUSim is up and running!**
+
+5. **Next examples to try**
+
+Check out the [Tutorial page](tutorial) for more examples to try.
+
+---
+
+## Set up the 3D rendering 
+
+> This is only needed if you want photorealistic rendering through Unity. The demo scenario above works without it.
+
+1. **Install Unity**
+- Download the [Unity Hub](https://unity.com/download) and follow the on-screen installation guide.
+- Create or sign in to your Unity account (UDN), choose a license type, and then install the Unity Editor through Unity Hub.
+- Use Unity version **_2022.3.18f1_** (required for HDRP water system).
+
+2. **Clone the Unity project**
 ```bash
-xdyn-for-cs $HOME/lotusim_ws/src/lotusim/assets/models/lrauv/lrauv.yml --verbose --address 127.0.0.1 --dt 0.2 --port 12346
+git clone --recurse-submodules https://github.com/naval-group/LOTUSim-Unity-modules
+cd LOTUSim-Unity-modules
+git submodule update --remote --merge
 ```
 
-## Spawning vessel in the simulation
+3. **Open the project**
+- In Unity Hub -> **Projects**, add the "LOTUSim-Unity-modules" folder and open it.
+- Once the project opens, go to the **Project** tab (bottom panel), open the **Scenes** folder, and load one of the scenes.
 
-### Using web UI
-1. Go to the webpage using any prefered browser [here](http://localhost:5173/)
-2. At the home page, right click where you want the vessel to be and click on add vessel
-3. Select the box and parameters of the vessel you want to spawn.
+2. **Launch a scene**
 
-### Using ROS2 action client 
-Please check the examples folder
-
-### Using ROS2 CLI
-TODO: change the vessel spawned
-```bash
-source $HOME/lotusim_ws/install/setup.bash
-
-ros2 action send_goal /mas_cmd_array lotusim_msgs/action/MASCmdArray "{
-  cmd: [
-    {
-      cmd_type: 0,
-      vessel_position: {
-        position: {
-          x: 10,
-          y: 10,
-          z: 10
-        },
-        orientation: {
-          x: 0,
-          y: 0,
-          z: 0,
-          w: 1
-        }
-      },
-      vessel_name: 'lrauv',
-      model_name: 'lrauv',
-      sdf_string: '<lotus_param>
-  <render_interface>
-    <publish_render>true</publish_render>
-    <renderer_type_name>lrauv</renderer_type_name>
-  </render_interface>
-  <physics_engine_interface>
-    <aerial>
-      <ConnectionType>ROS2</ConnectionType>
-      <namespace>aerialWorld</namespace>
-    </aerial>
-    <underwater>
-      <ConnectionType>XDynWebSocket</ConnectionType>
-      <uri>ws://127.0.0.1:12346</uri>
-      <thrusters>
-        <thursters1>propeller</thursters1>
-      </thrusters>
-    </underwater>
-    <init_state>underwater</init_state>
-  </physics_engine_interface>
-</lotus_param>'
-    }]
-}"
-```
-
-## Deleting vessels
-Currently, only terminal command is available.
-```bash 
-ros2 action send_goal /lotusim/mas_cmd_array lotusim_msgs/action/MASCmdArray "{cmd: [
-{
-cmd_type: 1,
-entity: 4,
-vessel_name: dtmb
-}]}"
-```
-
-## Adding models into LOTUSim ecosystem
-### GUI (recommended method)
-Go into the model page and click on the `+` button
-![](images/UI_add_model.png)
-
-### Manual method
-The manual method is troublesome and require knowledge in the different system so it is not recommended.
-
-1. Create the model.sdf file in the `assets/models` folder in [sdf format](http://sdformat.org/spec).
-2. Create the physics model in the external physics engine if you want a physics calculation.
-3. Create the model in Unity.
-
-
-# FAQ
-
-### What are the advantages of moving from only Gazebo to LOTUSim?
-
-LOTUSim is a simulation integration project designed to allow users to quickly start maritime simulations.
-
-While built using a Gazebo backbone, LOTUSim doesn't rely solely on it. It's fundamentally different in purpose and design.
-
-It extends Gazebo with:
-
-1. **Multi-agent System**  
-   Built-in MAS makes interaction management between models/agents easier.
-
-2. **External Physics System**  
-   Connect to external physics engines and distribute processing across machines.
-
-3. **External Rendering**  
-   Gazebo GUI is limited—LOTUSim enables better rendering via Unity or other engines.
-
-4. **Additional Sensors**  
-   Marine-specific custom sensors are in development.
-
-### Should I Use Unity?
-
-That’s up to you. The simulation interface is open—you can integrate your own rendering system.
-
-> **Recommendation**: Use the provided renderer for the best experience.
-
+In Unity Hub, open a scene from the imported project (for example, the defense scenario).
+> If the scene appears black, check that your graphics drivers are properly installed.

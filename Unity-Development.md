@@ -119,5 +119,5 @@ An executable version of **LOTUSim** is available in the repository, correspondi
 It includes the **DefenseScenario** and **Launcher** scenes already built and ready to run.  
 All build details and usage instructions are thoroughly explained in the **README** and **Wiki** of the `lotusim-generic-scenario` section and repository.
 
->**Note:** If you wish to develop your own scenario or Unity scene, you can integrate it with LOTUSim-core (repo LOTUSim)using the same `lotusim-generic-scenario` framework.  
+>**Note:** If you wish to develop your own scenario or Unity scene, you can integrate it with LOTUSim-core (repo LOTUSim) using the same creation of scenario via the web UI or the `lotusim-generic-scenario` framework.  
 Before doing so, make sure to **build your Unity scene** for the desired platform and follow the same **linking process** described in the `lotusim-generic-scenario` documentation to connect Unity with LOTUSim.

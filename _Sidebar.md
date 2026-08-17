@@ -1,43 +1,35 @@
 # [Home](home)
 
-# [Getting started](getting-started)
-- [Installation](getting-started#installation)
-- [Quick start](getting-started#quick-start)
-- [Model info](Platform_Model_Characteristics)
-- [Maintainer guide](getting-started#maintainer-guide)
-- [FAQ](getting-started#faq)
+# Quick Start
+- [Getting Started](getting-started)
+- [Tutorial](tutorial#tutorial)
+  - [Creating a scenario](tutorial#creating-a-scenario)
+  - [Running scenarios with the generic-scenario package](tutorial#running-scenarios-with-the-generic-scenario-package)
+  - [Customising a model](tutorial#customising-a-model)
+    - [Sensor](tutorial#add-a-sensor)
+    - [Battery / Power manager](tutorial#add-a-battery--power-manager)
+    - [Force and propulsion](tutorial#add-a-force-or-propulsion)
+  - [Using external input devices with Unity](tutorial#using-external-input-devices-with-unity)
+- [Troubleshooting & FAQ](troubleshooting-&-faq)
 
-## [Xdyn user guide](xdyn-user-guide)
+# What's available in LOTUSim?
+- [Models](Models-Available)
+- [Sensors](Sensors-Available)
+- [Batteries](Power-Providers-Available)
+- [Forces & Propulsion (Xdyn)](forces-&-propulsion-(xdyn))
 
-# Setup configurations
-
-## [Gazebo](gazebo-setup)
-
-## [Xdyn](xdyn-setup)
-
-## [Unity](unity-setup)
-
-## [Generic Scenario](generic-scenario)
-- [Setup the Packages](generic-scenario#setup-and-source-the-packages)
-- [Configure parameters](generic-scenario#configure-the-parameters-for-your-simulation)
-- [Launch](generic-scenario#launch-the-simulation)
-- [Navigate Unity Scene](generic-scenario#navigate-in-the-unity-scene)
+# How to extend LOTUSim with your components?
+- [Extend LOTUSim](Extend-With-Your-Components)
+  - [Adding models into LOTUSim](#adding-models-into-lotusim)
+  - [Adding sensors](#adding-sensors)
+  - [Power management: adding new provider/consumer](#power-management-adding-new-providerconsumer-types)
+  - [Your World and Your Plugin](extend-with-your-components##your-world-file-and-your-plugin)
 
 # Developer Guide
+- [LOTUSim Architecture](LOTUSim-Architecture)
+- [Models Specs](Models-Specifications)
+- [Xdyn Setup](xdyn-setup)
+  - [Understanding Xdyn](xdyn-development)
+- [Unity Development](unity-development)
 
-## [Core Development](core-development)
-- [Overview](core-development#overview)
-- [Sensors](core-development#sensors)
-- [Multi-agent system](core-development#multi-agent-system)
-- [User Interface](core-development#user-application-interface)
-
-## [Xdyn Development](xdyn-development)
-- [Modules](xdyn-development#module-mapping)
-- [Simulation process](xdyn-development#simulation-process)
-- [Compiling & CI](xdyn-development#compiling-and-ci)
-- [Tutorials](xdyn-development#tutorials)
-- [Future developments](xdyn-development#development-prospects)
-
-## [Unity Development](unity-development)
-
-## [Physics implementation](physics-implementation)
+# [Publications](publications)
