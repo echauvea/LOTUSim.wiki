@@ -1,4 +1,4 @@
-![Logo](https://github.com/naval-group/LOTUSim/tree/main/docs/lotusim_logo.svg)
+![Logo](https://github.com/naval-group/LOTUSim/blob/main/docs/lotusim_logo.svg)
 
 **LOTUSim** is an opensource multi-agent simulator for maritime operations, built by Naval Group to support marine research, development, and cooperation. It simulates aerial, surface, and underwater domains in an open-sea environment. LOTUSim is still growing with more features being released regularly.
 

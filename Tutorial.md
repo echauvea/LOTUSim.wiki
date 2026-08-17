@@ -152,7 +152,7 @@ Full runnable version: [`python-scripts/controlling_ships.py`](https://github.co
  
 The Web UI is best for quick, one-off scenarios with up to ~5 models, and the manual options with examples is also a good alternatives to launch many agents. We also have another option to spawn many agents at once from a reusable JSON config with `generic-scenario` package. It runs through its own standalone Unity executable rather than through `lotusim ui` / `lotusim run`.
  
-> This assumes you've already completed the [Getting Started](GettingStarted) install (Option B, from source) and the [3D rendering setup](GettingStarted#set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
+> This assumes you've already completed the [Getting Started](Getting-Started) install (Option B, from source) and the [3D rendering setup](Getting-Started#set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
  
 ### Install the package
  
@@ -419,7 +419,7 @@ To have the propeller automatically cycle between high and low values instead of
 
 ## Customising a model
  
-LOTUSim comes with a set of [sensors](sensors) and battery/power models you can add to any model by editing its `.sdf` file directly.
+LOTUSim comes with a set of [sensors](Sensors-Available) and battery/power models you can add to any model by editing its `.sdf` file directly.
 
 
 ### Add a sensor
@@ -533,7 +533,7 @@ python3 power_monitor.py
  
 Forces and propulsion are configured in your model's **`.yml`** dynamics file, under `external forces` (passive forces like gravity or damping) and `controlled forces` (propulsion you command at runtime).
  
-See [Forces & Propulsion Types](forces-&-propulsion-(xdyn)) for the full list of what's available and what each one does.
+See [Forces & Propulsion Types](Forces-&-Propulsion-(Xdyn)) for the full list of what's available and what each one does.
  
 **Adding a force** - e.g. quadratic damping, from `BlueROV2.yml`:
  
@@ -551,7 +551,7 @@ external forces:
       row 6: [0, 0, 0, 0, 0, 4.0]
 ```
  
-Each force is a list item under `external forces`, with `model` naming the force type. Some forces (like `quadratic damping`) need extra parameters such as a damping matrix, check the [Xdyn User Guide](xdyn-user-guide) for what each one expects.
+Each force is a list item under `external forces`, with `model` naming the force type. Some forces (like `quadratic damping`) need extra parameters such as a damping matrix, check the [Xdyn Setup](Xdyn-Setup) for what each one expects.
  
 **Adding a propeller** - e.g. a standalone thruster using `wageningen B-series`, from `BlueROV2.yml`:
  
@@ -586,7 +586,7 @@ If your vessel steers with a rudder instead of independent thrusters, use `prope
  
 ## Using external input devices with Unity
  
-These are optional and require extra hardware. They assume you've already followed [Set up the 3D rendering](GettingStarted#set-up-the-3d-rendering) in Getting Started, since both devices interact with the Unity scene.
+These are optional and require extra hardware. They assume you've already followed [Set up the 3D rendering](Getting-Started#set-up-the-3d-rendering) in Getting Started, since both devices interact with the Unity scene.
  
 ### Leap Motion (hand tracking)
  
