@@ -23,13 +23,13 @@
   - [Adding models into LOTUSim](#adding-models-into-lotusim)
   - [Adding sensors](#adding-sensors)
   - [Power management: adding new provider/consumer](#power-management-adding-new-providerconsumer-types)
-  - [Your World and Your Plugin](extend-with-your-components##your-world-file-and-your-plugin)
+  - [Your World and Your Plugin](#your-world-file-and-your-plugin)
 
 # Developer Guide
 - [LOTUSim Architecture](LOTUSim-Architecture)
-- [Models Specs](Models-Specifications)
+- [Models Specs](Model-Specifications)
 - [Xdyn Setup](xdyn-setup)
-  - [Understanding Xdyn](xdyn-development)
+  - [Understanding Xdyn](understanding-xdyn)
 - [Unity Development](unity-development)
 
 # [Publications](publications)
