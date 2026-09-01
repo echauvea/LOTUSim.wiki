@@ -28,7 +28,7 @@ There are 2 ways to screate a scenario: via the Web UI or manually via script. B
  
 ```bash
 lotusim run
-lotusim ui
+lotusim-ui
 ```
 
 **2. Open the scenario editor**
@@ -80,14 +80,14 @@ Click **Save** at the top right. You can edit it later from the **Scenarios** ta
 Before running the scenario, open a new terminal for **each vessel that uses the Physics Engine plugin** and run:
  
 ```bash
-xdyn-for-cs $HOME/lotusim_ws/src/LOTUSim/assets/models/[your-model-name]/[your-model-name].yml \
+xdyn-for-cs $LOTUSIM_MODELS_PATH/models/[your-model-name]/[your-model-name].yml \
     --verbose --address 127.0.0.1 --dt 0.2 --port [port-number]
 ```
  
 The `--port` must match the port you entered for that vessel in step 5. Example, for the LRAUV on port `12346`:
  
 ```bash
-xdyn-for-cs $HOME/lotusim_ws/src/LOTUSim/assets/models/lrauv/lrauv.yml \
+xdyn-for-cs $LOTUSIM_MODELS_PATH/models/lrauv/lrauv.yml \
     --verbose --address 127.0.0.1 --dt 0.2 --port 12346
 ```
 
@@ -148,11 +148,11 @@ Full runnable version: [`python-scripts/controlling_ships.py`](https://github.co
  
 ---
 
-## Running scenarios with the generic-scenario package
+## Running scenarios with the generic-scenario package (TO BE UPDATED)
  
 The Web UI is best for quick, one-off scenarios with up to ~5 models, and the manual options with examples is also a good alternatives to launch many agents. We also have another option to spawn many agents at once from a reusable JSON config with `generic-scenario` package. It runs through its own standalone Unity executable rather than through `lotusim ui` / `lotusim run`.
  
-> This assumes you've already completed the [Getting Started](Getting-Started) install (Option B, from source) and the [3D rendering setup](Getting-Started#set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
+> This assumes you've already completed the [Getting Started](Getting-Started) install and the [3D rendering setup](Getting-Started#set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
  
 ### Install the package
  
