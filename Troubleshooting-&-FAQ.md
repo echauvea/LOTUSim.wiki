@@ -7,51 +7,33 @@ Can't find your issue here? [Open an issue](https://github.com/naval-group/LOTUS
 
 ## Installation issues
 
-### `colcon build` fails
- 
-If you manually remove `build/`, `install/`, or `log/` to force a clean rebuild, `colcon build` will likely fail on its own. You need to re-run `lotusim install` instead of calling `colcon build` directly. The install step regenerates files and dependencies that a plain rebuild expects to already be in place.
- 
-```bash
-lotusim install
-```
- 
-### `lotusim install` doesn't finish or doesn't print a success message
- 
-Make sure your environment variables were written correctly to `~/.bashrc`. Check the file with:
- 
-```bash
-grep LOTUSIM ~/.bashrc
-```
- 
-You should see literal `$HOME`-style paths, e.g.:
- 
-```bash
-export LOTUSIM_WS=$HOME/lotusim_ws
-export LOTUSIM_PATH=$LOTUSIM_WS/src/LOTUSim
-```
- 
-If instead you see a blank or broken path (e.g. `LOTUSIM_PATH=/src/LOTUSim` with `LOTUSIM_WS` missing), remove those lines and re-run the setup step from [Getting Started](getting-started)
+### A wall of `Unable to create glx fbconfig`
 
-### `Permission denied` when running `lotusim` commands
- 
-The launch scripts need to be executable. Run:
- 
-```bash
-chmod -R +x "$HOME/lotusim_ws/src/LOTUSim/launch"/*
+Gazebo needs the host's GPU driver for the window **and** for every rendering sensor (camera, depth camera, `gpu_lidar`) which it implements by rendering the scene from the sensor's viewpoint. `gz sim -s` drops the window, not the renderer, so a headless run that spawns a sensor-carrying vessel needs the driver just as much as `--gui` does. The failure appears the moment such a model spawns, not at startup, because the renderer is built lazily.
+
+A nix-built binary cannot reach that driver on a non-NixOS host. Install [nixGL](https://github.com/nix-community/nixGL) once into your own profile and both `mise run sim` and the packaged `lotusim` find it by themselves:
+
+```sh
+nix profile add github:nix-community/nixGL#nixGLIntel
 ```
- 
-Then re-source your shell config:
- 
-```bash
-source ~/.bashrc
-```
+
+`nixGLIntel` covers Intel and AMD, and is also the right choice on a hybrid Intel/NVIDIA laptop. NVIDIA-only machines need `nixGLNvidia`, which has to match the host's driver version and so installs with `--impure`, which is also why nixGL cannot be a dependency of this repository: it must match the machine, not the project. Set `LOTUSIM_GL_WRAPPER` to a name or path to override the choice. On NixOS none of this applies.
+
+`scripts/gl-wrapper.sh` is the single lookup, shared by the mise task and the `lotusim` wrapper the flake builds. The README gives users the one-line form of this.
+
+### The GUI aborts inside Ogre2's EGL setup
+
+The renderer has fallen back from GLX and chosen a GPU by enumeration order, which on a hybrid machine can be the NVIDIA device that nix's Mesa cannot drive against the proprietary `nvidia-drm` module. Run `mise run sim --gui --debug` to see the fallback — `-v1` and above report it. `LIBGL_ALWAYS_SOFTWARE=1` renders on the CPU and always works; masking the unwanted `/dev/dri` nodes with `bwrap` forces the other GPU.
+
+### `gz sim --iterations N` never exits
+
+A world with a camera or `gpu_lidar` runs its iterations, writes its log, and then hangs: the rendering thread never joins. Bound such runs with `timeout -s KILL` and read the log. The exit status carries nothing anyway, since gz exits 0 on a model it failed to load.
 
 ## Runtime issues
 
 ### Unity scene appears black
  
 Check that your graphics drivers are properly installed and up to date. HDRP (used for the water rendering system) requires a working GPU driver.
-
 
 ### Simulation runs but no vehicle appears in the Web UI
  
