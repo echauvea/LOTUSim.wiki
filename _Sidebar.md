@@ -13,9 +13,9 @@
 - [Troubleshooting & FAQ](troubleshooting-&-faq)
 
 # What's available in LOTUSim?
-- [Models](Models-Available)
+- [Models](Model-Available)
 - [Sensors](Sensors-Available)
-- [Batteries](Power-Providers-Available)
+- [Batteries](Power-Provider-Available)
 - [Forces & Propulsion (Xdyn)](forces-&-propulsion-(xdyn))
 
 # How to extend LOTUSim with your components?
