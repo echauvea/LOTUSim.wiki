@@ -26,6 +26,11 @@
 
 # Developer Guide
 - [Developer Workflow](developer-workflow)
+  - [Tasks](developer-workflow#tasks)
+  - [Which command to use](developer-workflow#which-command-to-use)
+  - [Setting up the full stack](developer-workflow#setting-up-the-full-stack)
+  - [Reference](developer-workflow#reference)
+  - [Something not working?](developer-workflow#something-not-working)
 - [LOTUSim Architecture](LOTUSim-Architecture)
 - [Models Specs](Model-Specifications)
 - [Xdyn Setup](xdyn-setup)
