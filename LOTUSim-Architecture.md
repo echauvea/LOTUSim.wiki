@@ -115,7 +115,7 @@ Subsystems, Interfaces, and Engines can each be independently enabled, disabled,
 | Waypoint Follower Subsystem | Provides lightweight kinematic motion for entities that do not require dynamic physics modeling | Implemented as a Gazebo plugin; removable. Operates entirely locally with no external Engine. Alternative to the Physics Subsystem for low-fidelity motion |
 | Sensor Subsystem | Manages sensor simulation, forwards state to Sensor Interfaces | Optional. Connects to user-operated Sensor Engines. Architecture under review |
 | Rendering Subsystem | Provides visual representation of the simulation world | Implemented as a Gazebo plugin; removable. Supports multiple renderers via Rendering Interface |
-| Power Subsystem | Models energy generation, storage, and consumption per platform | Optional; per model. Connects to user-operated power providers and consummers types - see [Power Providers Available](power-providers-available) |
+| Power Subsystem | Models energy generation, storage, and consumption per platform | Optional; per model. Connects to user-operated power providers and consummers types - see [Power Providers Available](Power-Provider-Available) |
 | Environment Subsystem | Maintains and serves environment state variables | Under development. Publishes environment changes to ROS 2. Read by Physics, Sensor, and Rendering Subsystems |
 
 </details>
@@ -327,7 +327,7 @@ LOTUSim supports modular renderer backends:
 | Backend | Notes |
 |---|---|
 | **Gazebo** (default) | Uses Qt and the OGRE engine. Not recommended for high-fidelity visualization or large-scale environments |
-| **Unity** | Left-handed coordinate system (Z forward, Y up), vs. Gazebo/most CAD tools' right-handed system (X forward, Z up) - LOTUSim applies a coordinate transform (Z → -Y) for consistency. Same convention note as individual vessel models - see [Models Specifications](models-specifications#shared-across-all-models) |
+| **Unity** | Left-handed coordinate system (Z forward, Y up), vs. Gazebo/most CAD tools' right-handed system (X forward, Z up) - LOTUSim applies a coordinate transform (Z → -Y) for consistency. Same convention note as individual vessel models - see [Models Specifications](Model-Specifications#shared-across-all-models) |
  
 The renderer plugin communicates via ROS 2 messages or TCP/UDP; custom protocols can be added via extension. See [Renderer Backends](#world-plugins-reference) above for the plugin declaration, and [Extend with your components](extend-with-your-components) if you're implementing a custom renderer.
  

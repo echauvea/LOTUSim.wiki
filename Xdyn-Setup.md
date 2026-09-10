@@ -36,7 +36,7 @@ environmental constants:
 | Type | Minimal example |
 |---|---|
 | Flat sea (no waves) | `- model: no waves`<br>`  constant sea elevation in NED frame: {value: 0, unit: m}` |
-| Airy waves | See [Understanding Xdyn](understanding-xdyn#wave-models) for the full spectral/directional setup |
+| Airy waves | See [Understanding Xdyn](understanding-xdyn#wave--wind-models-technical-reference) for the full spectral/directional setup |
 | No wind | `- model: no wind` (default if omitted) |
 | Uniform wind | `- model: uniform wind`<br>`  velocity: {unit: m/s, value: 8}`<br>`  direction: {unit: deg, value: 135}` |
 | Ekman current | `- model: ekman current`<br>`  velocity: {value: 1, unit: m/s}`<br>`  wind angle: {value: 0, unit: rad}` |
@@ -84,7 +84,7 @@ initial velocity of body frame relative to NED:
 
 **2. Body characteristics**
 
-Mass, inertia, center of gravity: see [Understanding Xdyn](understanding-xdyn#defining-simulated-bodies) for full field descriptions.
+Mass, inertia, center of gravity: see [Understanding Xdyn](understanding-xdyn#defining-bodies-technical-reference) for full field descriptions.
 
 **3. Forces**
 ```yml
