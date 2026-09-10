@@ -1,6 +1,6 @@
 LOTUSim comes with a set of default platform models you can drop straight into a scenario. All models are in **prototype stage**; great for getting started and testing algorithms, but not yet fully validated for production use.
 
-> For full technical specs (hydrodynamics, ROS 2 topics, calibration data, etc.), see [Model Specifications](https://github.com/naval-group/LOTUSim/wiki/Models-Specifications) in the Developer Guide.
+> For full technical specs (hydrodynamics, ROS 2 topics, calibration data, etc.), see [Model Specifications](https://github.com/naval-group/LOTUSim/wiki/Model-Specifications) in the Developer Guide.
 
 ---
 
