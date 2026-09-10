@@ -19,10 +19,10 @@
 
 # How to extend LOTUSim with your components?
 - [Extend LOTUSim](Extend-With-Your-Components)
-  - [Adding models into LOTUSim](#adding-models-into-lotusim)
-  - [Adding sensors](#adding-sensors)
-  - [Power management: adding new provider/consumer](#power-management-adding-new-providerconsumer-types)
-  - [Your World and Your Plugin](#your-world-file-and-your-plugin)
+  - [Adding models into LOTUSim](Extend-With-Your-Components#adding-models-into-lotusim)
+  - [Adding sensors](Extend-With-Your-Components#adding-sensors)
+  - [Power management: adding new provider/consumer](Extend-With-Your-Components#power-management-adding-new-providerconsumer-types)
+  - [Your World and Your Plugin](Extend-With-Your-Components#your-world-file-and-your-plugin)
 
 # Developer Guide
 - [Developer Workflow](developer-workflow)
