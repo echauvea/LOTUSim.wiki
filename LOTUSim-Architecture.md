@@ -353,7 +353,7 @@ For the full walkthrough of using the Web UI to build a scenario, see [Via the W
  
 ## Environment Variables, Debug Builds & Logging
  
-**Environment variables:** set up during [installation](getting-started#2-install-lotusim-and-dependencies), and used by LOTUSim to resolve directory paths. Use them (rather than hardcoded paths) when referencing files during development.
+**Environment variables:** set up during [installation](https://github.com/naval-group/LOTUSim#quickstart), and used by LOTUSim to resolve directory paths. Use them (rather than hardcoded paths) when referencing files during development.
  
 **Debug build:**
  

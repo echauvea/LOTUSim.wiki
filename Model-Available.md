@@ -42,7 +42,7 @@ Demonstration model driven via the waypoint follower. No dynamics yet, visual re
 ### [LRAUV](https://github.com/osrf/lrauv)  
 **Type:** Submarine · **Modes:** Visual + Dynamics
 
-Long-Range AUV used in the [Quick-start Example](getting-started#quick-start-example), the vehicle you'll see moving in your first scenario.
+Long-Range AUV used in the [example scenario](https://github.com/naval-group/LOTUSim#try-your-first-scenario), the vehicle you'll see moving in your first scenario.
 
 <img src="images/LRAUV.gif" alt="LRAUV" width="250">
 

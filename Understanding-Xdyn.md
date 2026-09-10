@@ -287,7 +287,7 @@ To launch with grpc, where `--port` is where the websocket server listens:
 
 ## Xdyn as a server
  
-Beyond running standalone, `xdyn` can run as a server so other simulation environments (Matlab, Simulink, custom tools) can drive it. This is what LOTUSim itself uses (`xdyn-for-cs`, see [Getting Started](getting-started) and [Xdyn Setup](xdyn-setup)).
+Beyond running standalone, `xdyn` can run as a server so other simulation environments (Matlab, Simulink, custom tools) can drive it. This is what LOTUSim itself uses (`xdyn-for-cs`, see [Developer Workflow](developer-workflow#dynamism-engine-xdyn) and [Xdyn Setup](xdyn-setup)).
  
 Two modes:
  

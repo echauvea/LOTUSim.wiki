@@ -1,7 +1,6 @@
 # [Home](home)
 
 # Quick Start
-- [Getting Started](getting-started)
 - [Tutorial](tutorial#tutorial)
   - [Creating a scenario](tutorial#creating-a-scenario)
   - [Running scenarios with the generic-scenario package](tutorial#running-scenarios-with-the-generic-scenario-package)
@@ -26,6 +25,7 @@
   - [Your World and Your Plugin](#your-world-file-and-your-plugin)
 
 # Developer Guide
+- [Developer Workflow](developer-workflow)
 - [LOTUSim Architecture](LOTUSim-Architecture)
 - [Models Specs](Model-Specifications)
 - [Xdyn Setup](xdyn-setup)

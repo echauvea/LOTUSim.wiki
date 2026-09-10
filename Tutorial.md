@@ -152,7 +152,7 @@ Full runnable version: [`python-scripts/controlling_ships.py`](https://github.co
  
 The Web UI is best for quick, one-off scenarios with up to ~5 models, and the manual options with examples is also a good alternatives to launch many agents. We also have another option to spawn many agents at once from a reusable JSON config with `generic-scenario` package. It runs through its own standalone Unity executable rather than through `lotusim ui` / `lotusim run`.
  
-> This assumes you've already completed the [Getting Started](Getting-Started) install and the [3D rendering setup](Getting-Started#set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
+> This assumes you've already completed the [Quickstart](https://github.com/naval-group/LOTUSim#quickstart) install and its [3D rendering setup](https://github.com/naval-group/LOTUSim#optional-set-up-the-3d-rendering), since this package builds on that workspace and uses Unity for rendering.
  
 ### Install the package
  
@@ -586,7 +586,7 @@ If your vessel steers with a rudder instead of independent thrusters, use `prope
  
 ## Using external input devices with Unity
  
-These are optional and require extra hardware. They assume you've already followed [Set up the 3D rendering](Getting-Started#set-up-the-3d-rendering) in Getting Started, since both devices interact with the Unity scene.
+These are optional and require extra hardware. They assume you've already followed [Set up the 3D rendering](https://github.com/naval-group/LOTUSim#optional-set-up-the-3d-rendering) in the README's Quickstart, since both devices interact with the Unity scene.
  
 ### Leap Motion (hand tracking)
  
