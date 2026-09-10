@@ -1,4 +1,4 @@
-A practical guide to configuring your vessel's `.yml` dynamics file for use in LOTUSim. For the underlying concepts (reference frames, conventions, how xdyn works as a tool), see [Understanding Xdyn](understanding-xdyn). For the catalog of available force and propeller types, see [Forces & Propulsion (Xdyn)](forces-&-propulsion-(xdyn)). For a worked example, see [Add a force or propeller](tutorial#add-a-force-or-propeller) in the Tutorial.
+A practical guide to configuring your vessel's `.yml` dynamics file for use in LOTUSim. For the underlying concepts (reference frames, conventions, how xdyn works as a tool), see [Understanding Xdyn](understanding-xdyn). For the catalog of available force and propeller types, see [Forces & Propulsion (Xdyn)](forces-&-propulsion-(xdyn)). For a worked example, see [Add a force or propulsion](tutorial#add-a-force-or-propulsion) in the Tutorial.
  
 > ⚠️ Watch your indentation. Most Xdyn YAML errors come from inconsistent indentation, not invalid content.
 
