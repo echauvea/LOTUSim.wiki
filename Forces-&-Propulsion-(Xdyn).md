@@ -2,7 +2,7 @@
 
 Xdyn is the default physics engine behind LOTUSim's dynamics. You can use it to build a vessel's behaviour from a list of **forces** you declare in its `model.yml` file, under `external forces` (passive/environmental forces) and `controlled forces` (propulsion and control surfaces you can command at runtime).
 
-This page lists what's available and what each type does. For full parameters and math behind each model, see the [Xdyn User Guide](xdyn-user-guide).
+This page lists what's available and what each type does. For full parameters and math behind each model, see the [Xdyn User Guide](understanding-xdyn).
 
 ---
 
@@ -23,7 +23,7 @@ Declared under a body's `external forces:` section.
 | **quadratic damping** | Damping proportional to velocity squared. Used by DTMB, BlueROV2, FREMM, PHA. |
 | **resistance curve** | Calm-water resistance as a lookup table (speed → resistance). Used by DTMB. |
 
-> **Related but separate:** environmental conditions like waves (`airy`, `no waves`), wind (`uniform wind`, `power law wind profile`, `no wind`), and current (`ekman current`) are configured at the top of the YAML file under `environment models`, not per-body. See the [Xdyn User Guide](xdyn-user-guide#environment-models) for details.
+> **Related but separate:** environmental conditions like waves (`airy`, `no waves`), wind (`uniform wind`, `power law wind profile`, `no wind`), and current (`ekman current`) are configured at the top of the YAML file under `environment models`, not per-body. See the [Xdyn User Guide](understanding-xdyn#wave--wind-models-technical-reference) for details.
 
 ---
 
@@ -46,4 +46,4 @@ Declared under a body's `controlled forces:` section, these are the actuators yo
 
 ---
 
-For the full parameter list, units, and underlying equations for any force or propeller type, see the [Xdyn User Guide](xdyn-user-guide).
+For the full parameter list, units, and underlying equations for any force or propeller type, see the [Xdyn User Guide](understanding-xdyn).
