@@ -4,17 +4,17 @@ LOTUSim comes with a set of default platform models you can drop straight into a
 
 ---
 
-### [BlueROV 2](https://github.com/UUVControl/bluerov2)  
+### [BlueROV 2](https://github.com/naval-group/LOTUSim/tree/main/assets/models/bluerov2_heavy)  
 **Type:** Submarine · **Modes:** Visual + Dynamics
 
-Underwater platform for algorithm testing. Driven via the waypoint follower or with its propeller via xdyn.
+Underwater platform for algorithm testing, ported from [UUVControl/bluerov2](https://github.com/UUVControl/bluerov2). Driven via the waypoint follower or with its propeller via xdyn.
 
 <img src="images/bluerov2.jpg" alt="BlueROV2" width="250">
 
 ### [Commando](https://github.com/naval-group/LOTUSim/tree/main/assets/models/commando)
 **Type:** Surface · **Modes:** Visual + Dynamics
 
-Surface platform for algorithm testing. Driven via the waypoint follower or via xdyn.
+Surface platform for algorithm testing, driven via the waypoint follower. Its xdyn model has passive dynamics only (buoyancy, damping, wave response) — no propeller or rudder force yet, so it cannot be actively driven through xdyn.
 
 <img src="images/commando.png" alt="Commando" width="250">
 
@@ -39,10 +39,10 @@ Demonstration model driven via the waypoint follower. No dynamics yet, visual re
 
 <img src="images/wamv.jpg" alt="WAMV" width="250">
 
-### [LRAUV](https://github.com/osrf/lrauv)  
+### [LRAUV](https://github.com/naval-group/LOTUSim/tree/main/assets/models/lrauv)  
 **Type:** Submarine · **Modes:** Visual + Dynamics
 
-Long-Range AUV used in the [example scenario](https://github.com/naval-group/LOTUSim#try-your-first-scenario), the vehicle you'll see moving in your first scenario.
+Long-Range AUV ported from [osrf/lrauv](https://github.com/osrf/lrauv), used in the [example scenario](https://github.com/naval-group/LOTUSim#try-your-first-scenario), the vehicle you'll see moving in your first scenario.
 
 <img src="images/LRAUV.gif" alt="LRAUV" width="250">
 
